@@ -18,6 +18,8 @@
     return j !== 0 && j !== 6 && FERIES.indexOf(versIso(date)) === -1;
   }
   function ajouterJours(iso, n) { var d = versDate(iso); d.setUTCDate(d.getUTCDate() + n); return versIso(d); }
+  /* Ramène une date au jour ouvré précédent si elle tombe un week-end ou un jour férié. */
+  function auPlusTard(iso) { var d = versDate(iso); while (!ouvre(d)) { d.setUTCDate(d.getUTCDate() - 1); } return versIso(d); }
 
   /* Avance (ou recule si n < 0) de n jours ouvrés. */
   function ajouterOuvres(iso, n) {
@@ -80,11 +82,14 @@
     var finRecette = ajouterOuvres(livraison, r.recette);
     var finAR = ajouterOuvres(finRecette, r.dureeAR * Math.max(0, etat.plan.ar));
     var controle = ajouterOuvres(finAR, r.controle + etat.plan.jours);
-    var echeanceBase = ajouterJours(pub.sortie, -r.fichierJours);
+    var echeanceBase = auPlusTard(ajouterJours(pub.sortie, -r.fichierJours));
     var echeance = ajouterOuvres(echeanceBase, etat.plan.echeance);
+    var precommandes = ajouterOuvres(auPlusTard(ajouterJours(pub.sortie, -r.precommandesJours)), etat.plan.echeance);
     return {
       bat: bat,
-      metadonnees: ajouterJours(pub.sortie, -r.metadonneesJours),
+      metaPremieres: auPlusTard(ajouterJours(pub.sortie, -r.metaPremieresJours)),
+      metaDefinitives: auPlusTard(ajouterJours(pub.sortie, -r.metaDefinitivesJours)),
+      precommandes: precommandes,
       livraison: livraison,
       finRecette: finRecette,
       finAR: finAR,

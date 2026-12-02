@@ -174,7 +174,7 @@
         el('li', { text: 'L’application ne dit jamais si une décision est bonne ou mauvaise. Elle montre ce qu’elle change, et c’est votre justification qui compte.' })
       ]),
       el('h2', { text: 'Le calendrier' }),
-      el('p', { text: 'La sortie simultanée papier et numérique est fixée au ' + M.dateLongue(PUB.sortie) + '. Le distributeur exige les métadonnées complètes ' + (r.metadonneesJours / 7) + ' semaines avant la sortie, et le fichier définitif ' + r.fichierJours + ' jours avant. La recette interne prend ' + r.recette + ' jours ouvrés, un aller-retour de corrections ' + r.dureeAR + ' jours ouvrés, et le contrôle final ' + r.controle + ' jour ouvré.' }),
+      el('p', { text: 'La sortie simultanée papier et numérique est fixée au ' + M.dateLongue(PUB.sortie) + '. Le distributeur reçoit une première notice vers J-' + r.metaPremieresJours + ', avec une couverture provisoire, puis les métadonnées définitives au plus tard à J-' + r.metaDefinitivesJours + '. Il attend le fichier définitif au plus tard à J-' + r.fichierJours + ', car J-' + r.precommandesJours + ' est le jalon critique des précommandes. La recette interne prend ' + r.recette + ' jours ouvrés, un aller-retour de corrections ' + r.dureeAR + ' jours ouvrés, et le contrôle final ' + r.controle + ' jour ouvré.' }),
       el('h2', { text: 'Les jauges' }),
       el('p', { text: 'Le budget restant diminue à chaque dépense. Un aller-retour de corrections au-delà de ceux inclus dans le devis est facturé. La marge compte les jours ouvrés entre la fin du contrôle final et l’échéance du fichier : si elle devient négative, la sortie numérique est en danger.' }),
       memoire.etat ? el('p', {}, [el('a', { href: '#/tableau', text: 'Retour au tableau de bord' })]) : el('p', {}, [el('a', { href: '#/accueil', text: 'Retour à l’accueil' })])
@@ -204,7 +204,9 @@
       return el('li', { class: 'phase phase-' + st }, [lien, el('p', { class: 'phase-resume', text: ph.resume }), el('p', { class: 'phase-statut', text: LIB_STATUT[st] })]);
     }));
     var frise = el('ol', { class: 'frise' }, [
-      etape('Métadonnées complètes au distributeur', p.metadonnees, 'echeance'),
+      etape('Premières métadonnées et couverture provisoire au distributeur', p.metaPremieres),
+      etape('Métadonnées définitives au distributeur, au plus tard', p.metaDefinitives, 'echeance'),
+      etape('Ouverture des précommandes : jalon critique', p.precommandes, 'echeance'),
       etape('BAT papier et fichiers définitifs au prestataire', p.bat),
       etape('Livraison de l’EPUB par le prestataire', p.livraison),
       etape('Fin de la recette interne', p.finRecette),
