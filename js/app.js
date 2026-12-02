@@ -6,6 +6,7 @@
   var S = window.Phare.serrure;
   var PUB = D.public;
   var CLE = 'phare.v1.' + D.sel;
+  var AUTONOME = !!D.autonome;   /* version sans formateur : phases ouvertes sans code, apports affichés */
 
   var main = document.getElementById('contenu');
   var annonces = document.getElementById('annonces');
@@ -167,7 +168,7 @@
     var r = PUB.regles;
     page('Règles', [
       el('ol', {}, [
-        el('li', { text: 'Le projet avance en cinq phases, dans l’ordre chronologique de la production. Une phase s’ouvre avec le code que donne le formateur.' }),
+        el('li', { text: AUTONOME ? 'Le projet avance en cinq phases, dans l’ordre chronologique de la production. Chaque phase s’ouvre quand la précédente est terminée.' : 'Le projet avance en cinq phases, dans l’ordre chronologique de la production. Une phase s’ouvre avec le code que donne le formateur.' }),
         el('li', { text: 'Dans chaque phase, vous lisez la situation et les documents, vous choisissez une option et vous justifiez votre choix en quelques lignes. Une décision scellée ne se modifie plus.' }),
         el('li', { text: 'Votre décision déclenche un événement. Vous y répondez par une seconde décision, elle aussi justifiée.' }),
         el('li', { text: 'Certaines conséquences ne sont pas immédiates : une décision prise au début peut peser à la fin.' }),
@@ -192,7 +193,7 @@
     var prec = memoire.etat.phases[PUB.phases[rang - 1].id];
     return prec && prec.terminee ? 'a_ouvrir' : 'fermee';
   }
-  var LIB_STATUT = { terminee: 'Terminée', en_cours: 'En cours', a_ouvrir: 'Prête à ouvrir avec le code du formateur', fermee: 'Fermée : terminez la phase précédente' };
+  var LIB_STATUT = { terminee: 'Terminée', en_cours: 'En cours', a_ouvrir: AUTONOME ? 'Prête à ouvrir' : 'Prête à ouvrir avec le code du formateur', fermee: 'Fermée : terminez la phase précédente' };
 
   function vueTableau() {
     var etat = memoire.etat;
@@ -247,7 +248,26 @@
     afficherPhase(meta, memoire.clair[id]);
   }
 
+  function ouvrirSansCode(meta) {
+    var bouton = el('button', { type: 'button', class: 'bouton', text: 'Ouvrir la phase' });
+    bouton.addEventListener('click', function () {
+      bouton.disabled = true; bouton.textContent = 'Ouverture…';
+      S.dechiffrer(D.phases[meta.id], D.codes[meta.id], D.sel, meta.id, D.iterations).then(function (contenu) {
+        memoire.clair[meta.id] = contenu;
+        ouvrirPhase(meta.id, contenu);
+        enregistrer();
+        annoncer('La phase est ouverte.');
+        router();
+      }, function () {
+        bouton.disabled = false; bouton.textContent = 'Ouvrir la phase';
+        annoncer('La phase n’a pas pu s’ouvrir. Rechargez la page.');
+      });
+    });
+    page(meta.jour + ' : ' + meta.nom, [el('p', { text: meta.resume }), el('p', {}, [bouton])]);
+  }
+
   function vueCode(meta) {
+    if (AUTONOME) { ouvrirSansCode(meta); return; }
     var champ = el('input', { id: 'code', type: 'text', autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', 'aria-describedby': 'aide-code' });
     var erreur = el('p', { class: 'erreur', role: 'alert', hidden: true });
     var bouton = el('button', { type: 'submit', class: 'bouton', text: 'Ouvrir la phase' });
@@ -289,7 +309,14 @@
   function afficherPhase(meta, ph) {
     var etat = memoire.etat;
     var ep = etat.phases[meta.id];
-    var blocs = [el('div', { class: 'situation', html: M.situation(ph, etat) })];
+    var blocs = [];
+    if (AUTONOME && D.apports && D.apports[meta.id]) {
+      blocs.push(el('section', { class: 'essentiel', 'aria-labelledby': 'titre-essentiel' }, [
+        el('h2', { id: 'titre-essentiel', text: 'L’essentiel à savoir' }),
+        el('ul', {}, D.apports[meta.id].map(function (a) { return el('li', { text: a }); }))
+      ]));
+    }
+    blocs.push(el('div', { class: 'situation', html: M.situation(ph, etat) }));
     var docs = M.documentsVisibles(ph, etat);
     if (docs.length) {
       blocs.push(el('h2', { text: 'Les documents' }));
@@ -315,6 +342,9 @@
       var rang = PUB.phases.findIndex(function (p) { return p.id === meta.id; });
       var suivante = PUB.phases[rang + 1];
       blocs.push(el('p', { class: 'fin-phase', text: 'Cette phase est terminée.' }));
+      if (AUTONOME && D.questions && D.questions[meta.id]) {
+        blocs.push(el('div', { class: 'effet' }, [el('p', { class: 'effet-titre', text: 'Pour réfléchir' }), el('p', { text: D.questions[meta.id] })]));
+      }
       blocs.push(el('p', {}, [suivante ? el('a', { class: 'bouton', href: '#/tableau', text: 'Retour au tableau de bord' }) : el('a', { class: 'bouton', href: '#/rapport', text: 'Voir le rapport de production' })]));
     }
     page(ph.titre, blocs);

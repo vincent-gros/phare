@@ -240,6 +240,15 @@
       var libCorr = { integrees: 'Les corrections de l’auteur ont été intégrées.', reportees: 'Les corrections de l’auteur attendent une mise à jour.', refusees: 'Les corrections de l’auteur ont été refusées pour le numérique.' };
       liste.push({ libelle: 'Corrections', valeur: libCorr[d.corrections], statut: d.corrections === 'integrees' ? 'ok' : 'alerte' });
     }
+    if (d.qualite === 'defauts_publies') {
+      liste.push({ libelle: 'Qualité du fichier', valeur: 'Des défauts relevés en recette ont été publiés sans correction.', statut: 'alerte' });
+    }
+    if (d.erratum === 'en_attente' || d.lecteurs === 'mecontents') {
+      liste.push({ libelle: 'Lecteurs', valeur: d.erratum === 'en_attente' ? 'Les acheteurs gardent un livre fautif jusqu’à la réimpression.' : 'Des lecteurs sont mécontents.', statut: 'alerte' });
+    }
+    if (d.risque === 'recette_interne') {
+      liste.push({ libelle: 'Contrôle', valeur: 'Le fichier corrigé en interne a été renvoyé sans nouvelle recette.', statut: 'alerte' });
+    }
     if (d.reputation === 'atteinte' || d.arcom === 'saisie') {
       liste.push({ libelle: 'Réputation', valeur: 'L’Arcom est saisie et l’image de la maison est atteinte.', statut: 'ko' });
     }
