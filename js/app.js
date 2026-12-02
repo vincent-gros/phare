@@ -478,6 +478,8 @@
     var titre = PUB.titres[etat.titre];
     var blocs = [
       el('h2', { text: 'La maison' }), el('p', { text: PUB.presentation }),
+      PUB.distribution ? el('h2', { text: 'La distribution numérique' }) : null,
+      PUB.distribution ? el('p', { text: PUB.distribution }) : null,
       el('h2', { text: 'Votre titre' }),
       el('dl', { class: 'fiche' }, [
         el('dt', { text: 'Titre' }), el('dd', { text: titre.titre }),
