@@ -61,7 +61,7 @@
       { id: 'p1', nom: lib.p1, min: d.p1 }, { id: 'p2', nom: lib.p2, min: d.p2 }, { id: 'p3', nom: lib.p3, min: d.p3 },
       { id: 'pause', nom: 'Pause', min: d.pause },
       { id: 'p4', nom: lib.p4, min: d.p4 }, { id: 'p5', nom: lib.p5, min: d.p5 },
-      { id: 'revue', nom: 'Revue des projets', min: d.revue }
+      { id: 'revue', nom: 'Présentations des trinômes', min: d.revue }
     ];
   }
   function etatHorloge() {
