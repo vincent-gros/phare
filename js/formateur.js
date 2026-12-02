@@ -5,7 +5,7 @@
   var M = window.Phare.moteur;
   var S = window.Phare.serrure;
   var PUB = D.public;
-  var CLE = 'phare.formateur.' + D.version;
+  var CLE = 'phare.formateur.' + D.sel;
   var main = document.getElementById('contenu');
   var annonces = document.getElementById('annonces');
   var F = null;            // données du formateur, une fois déchiffrées

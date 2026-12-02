@@ -5,7 +5,7 @@
   var M = window.Phare.moteur;
   var S = window.Phare.serrure;
   var PUB = D.public;
-  var CLE = 'phare.v1.' + D.version;
+  var CLE = 'phare.v1.' + D.sel;
 
   var main = document.getElementById('contenu');
   var annonces = document.getElementById('annonces');
@@ -38,6 +38,8 @@
   }
   function annoncer(texte) { annonces.textContent = ''; window.setTimeout(function () { annonces.textContent = texte; }, 50); }
   function euros(n) { return M.eur(n); }
+  /* Un prix de vente : 22 € ou 13,90 €. */
+  function prix(n) { return (n % 1 ? n.toFixed(2).replace('.', ',') : String(n)) + '\u00a0€'; }
   function phrases(liste) { return liste.map(function (l) { return /[.!?]$/.test(l) ? l : l + '.'; }).join(' '); }
   function jours(n) { var a = Math.abs(n); return a + ' jour' + (a > 1 ? 's' : '') + ' ouvré' + (a > 1 ? 's' : ''); }
   function page(titre, enfants) {
@@ -328,13 +330,24 @@
     });
     (champs || []).forEach(function (c) {
       var idc = prefixe + '-champ-' + c.id;
-      var input = c.type === 'zone' ? el('textarea', { id: idc, rows: '4' }) : el('input', { id: idc, type: 'text', inputmode: c.type === 'nombre' ? 'decimal' : null });
-      noeuds.push(el('p', { class: 'champ' }, [el('label', { for: idc, text: c.label }), input]));
+      var idAide = c.aide ? idc + '-aide' : null;
+      var input = c.type === 'zone' ? el('textarea', { id: idc, rows: '4', 'aria-describedby': idAide }) : el('input', { id: idc, type: 'text', inputmode: c.type === 'nombre' ? 'decimal' : null, 'aria-describedby': idAide });
+      noeuds.push(el('div', { class: 'champ' }, [
+        el('p', {}, [el('label', { for: idc, text: c.label })]),
+        c.aide ? el('p', { class: 'aide', id: idAide, text: remplir(c.aide) }) : null,
+        el('p', {}, [input])
+      ]));
     });
     var idj = prefixe + '-justification';
     noeuds.push(el('p', { class: 'champ' }, [el('label', { for: idj, text: 'Votre justification, en deux ou trois phrases' }), el('textarea', { id: idj, rows: '3' })]));
     return noeuds;
   }
+  /* Remplace les repères du scénario par les données du titre, par exemple {prixPapier}. */
+  function remplir(texte) {
+    var titre = PUB.titres[memoire.etat.titre];
+    return texte.replace('{prixPapier}', prix(titre.prixPapier));
+  }
+
   function lireChamps(form, prefixe, groupes, champs) {
     var res = { groupes: {}, libelles: [], champs: {}, justification: '' };
     for (var i = 0; i < groupes.length; i += 1) {
@@ -472,7 +485,7 @@
         el('dt', { text: 'Contenu' }), el('dd', { text: titre.contenu }),
         el('dt', { text: 'Point de vigilance' }), el('dd', { text: titre.vigilance }),
         el('dt', { text: 'Budget numérique' }), el('dd', { text: euros(titre.budget) }),
-        el('dt', { text: 'Prix papier' }), el('dd', { text: String(titre.prixPapier).replace('.', ',') + '\u00a0€' }),
+        el('dt', { text: 'Prix papier' }), el('dd', { text: prix(titre.prixPapier) }),
         el('dt', { text: 'BAT papier' }), el('dd', { text: M.dateLongue(titre.bat) }),
         el('dt', { text: 'Sortie' }), el('dd', { text: M.dateLongue(PUB.sortie) })
       ])
