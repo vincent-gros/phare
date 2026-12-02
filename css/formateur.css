@@ -1,0 +1,25 @@
+/* Poste du formateur : compléments. */
+main { max-width: 68rem; }
+.horloge { background: var(--nuit); color: #fff; border-radius: 0.6rem; padding: 1rem 1.4rem; border-left: 0.7rem solid var(--faisceau); }
+.horloge p { margin: 0 0 0.3rem; }
+.horloge-phase { font-family: var(--serif); font-size: 1.6rem; color: var(--faisceau); }
+.horloge-temps { font-size: 3.5rem; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }
+.horloge-suite { color: #dbe4ec; }
+.horloge .bouton { background: var(--faisceau); color: var(--nuit); border-color: var(--faisceau); }
+.horloge .bouton-secondaire { background: transparent; color: #fff; border-color: #fff; }
+.codes { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0.8rem; list-style: none; padding: 0; }
+.codes li { background: var(--feuille); border: 1px solid var(--filet); border-radius: 0.4rem; padding: 0.6rem 0.9rem; }
+.code-valeur { font-size: 1.6rem; font-weight: 700; letter-spacing: 0.1em; margin: 0.2rem 0 0.4rem; }
+.projection { position: fixed; inset: 0; background: var(--nuit); color: #fff; z-index: 20; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 2rem; }
+.projection[hidden] { display: none; }
+.projection-phase { font-family: var(--serif); font-size: clamp(1.5rem, 5vw, 3rem); color: var(--faisceau); margin: 0 0 1rem; }
+.projection-code { font-size: clamp(4rem, 18vw, 12rem); font-weight: 700; letter-spacing: 0.12em; margin: 0 0 2rem; }
+.comparaison { overflow-x: auto; }
+.comparaison table { min-width: 40rem; table-layout: fixed; }
+.comparaison th, .comparaison td { overflow-wrap: anywhere; white-space: normal; }
+.comparaison th[scope="row"] { width: 10rem; }
+.comparaison td { font-size: 0.92rem; }
+.statut-ok { color: var(--vert); font-weight: 600; }
+.statut-alerte { color: var(--orange); font-weight: 600; }
+.statut-ko { color: var(--rouge); font-weight: 600; }
+@media print { .horloge, .noprint { display: none !important; } }

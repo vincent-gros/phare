@@ -1,0 +1,163 @@
+/* Éditions du Phare : feuille de style.
+ * Idée directrice : la nuit de la mer et le faisceau du phare. Polices système, tailles relatives,
+ * contrastes de niveau AA au moins.
+ */
+:root {
+  --papier: #f1f3f4;
+  --feuille: #ffffff;
+  --encre: #142230;        /* 15:1 sur papier */
+  --encre-douce: #44525f;  /* 7:1 sur papier */
+  --nuit: #0f2436;
+  --nuit-claire: #1d3b55;
+  --faisceau: #f2c230;     /* 9:1 sur nuit */
+  --faisceau-pale: #fdf3cf;
+  --rouge: #a3271f;        /* 7:1 sur blanc */
+  --rouge-pale: #fbecea;
+  --orange: #8a4b00;       /* 7:1 sur blanc */
+  --orange-pale: #fdf0dc;
+  --vert: #1c6a43;         /* 6,6:1 sur blanc */
+  --vert-pale: #e8f3ec;
+  --filet: #c5ccd2;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 106.25%; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--papier); color: var(--encre); font-family: var(--sans); line-height: 1.55; }
+h1, h2, h3 { font-family: var(--serif); line-height: 1.2; font-weight: 600; margin: 2rem 0 0.6rem; }
+h1 { font-size: 2rem; margin-top: 0.4rem; }
+h2 { font-size: 1.4rem; }
+p, ul, ol, dl, table { margin: 0 0 1rem; }
+a { color: inherit; text-underline-offset: 0.18em; }
+:focus-visible { outline: 3px solid var(--encre); outline-offset: 2px; box-shadow: 0 0 0 6px var(--faisceau); }
+[tabindex="-1"]:focus { outline: none; box-shadow: none; }
+.visuellement-cache { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+.evitement { position: absolute; left: 0.5rem; top: -4rem; z-index: 10; background: var(--faisceau); color: var(--encre); padding: 0.6rem 1rem; font-weight: 600; }
+.evitement:focus { top: 0.5rem; }
+
+/* Bandeau */
+.bandeau { background: var(--nuit); color: #fff; padding: 0.9rem clamp(1rem, 4vw, 2.5rem) 0.6rem; border-bottom: 4px solid var(--faisceau); }
+.bandeau-ligne { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.4rem 1.5rem; }
+.maison { font-family: var(--serif); font-size: 1.6rem; margin: 0; letter-spacing: 0.02em; }
+.maison-petit { font-size: 0.95rem; letter-spacing: 0.08em; text-transform: uppercase; display: block; color: var(--faisceau); }
+.bandeau-groupe { margin: 0; font-weight: 600; }
+.navigation ul { list-style: none; padding: 0; margin: 0.6rem 0 0; display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; }
+.navigation a { color: #fff; text-decoration: none; padding: 0.2rem 0; border-bottom: 3px solid transparent; }
+.navigation a:hover, .navigation a[aria-current="page"] { border-bottom-color: var(--faisceau); }
+
+/* Jauges */
+.jauges { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0.6rem 1.2rem; margin: 0.8rem 0 0.2rem; }
+.jauge { background: var(--nuit-claire); border-radius: 0.4rem; padding: 0.5rem 0.8rem; border-left: 0.5rem solid var(--faisceau); }
+.jauge p { margin: 0; }
+.jauge-libelle { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; color: #dbe4ec; }
+.jauge-valeur { font-size: 1.25rem; font-weight: 700; }
+.jauge-barre { height: 0.45rem; background: #0a1826; border-radius: 1rem; margin-top: 0.35rem; overflow: hidden; }
+.jauge-barre span { display: block; height: 100%; background: var(--faisceau); }
+.jauge-alerte { border-left-color: #ffb347; }
+.jauge-alerte .jauge-barre span { background: #ffb347; }
+.jauge-ko { border-left-color: #ff6b5e; }
+.jauge-ko .jauge-barre span { background: #ff6b5e; }
+
+/* Contenu */
+main { max-width: 52rem; margin: 0 auto; padding: 1.5rem clamp(1rem, 4vw, 2.5rem) 3rem; }
+.chapeau { font-size: 1.1rem; }
+.aide { color: var(--encre-douce); font-size: 0.95rem; margin-bottom: 0.3rem; }
+.carte, .situation, .document, .decision-faite { background: var(--feuille); border: 1px solid var(--filet); border-radius: 0.5rem; padding: 1rem 1.2rem; margin: 0 0 1.2rem; }
+.situation { border-left: 0.5rem solid var(--nuit-claire); }
+input[type="text"], textarea { font: inherit; width: 100%; padding: 0.5rem 0.6rem; border: 2px solid var(--encre-douce); border-radius: 0.3rem; background: #fff; color: var(--encre); }
+textarea { resize: vertical; }
+label { font-weight: 600; }
+.champ label { display: block; margin-bottom: 0.3rem; }
+fieldset { border: 1px solid var(--filet); border-radius: 0.4rem; padding: 0.6rem 1rem 0.8rem; margin: 0 0 1.2rem; }
+legend { font-weight: 700; padding: 0 0.3rem; font-family: var(--serif); font-size: 1.1rem; }
+.option, .choix-titre { display: flex; gap: 0.6rem; align-items: flex-start; padding: 0.4rem 0; }
+.option input, .choix-titre input { width: 1.25rem; height: 1.25rem; margin-top: 0.2rem; flex: none; accent-color: var(--nuit); }
+.option label, .choix-titre label { font-weight: 400; }
+.bouton { display: inline-block; font: inherit; font-weight: 600; background: var(--nuit); color: #fff; border: 2px solid var(--nuit); border-radius: 0.35rem; padding: 0.55rem 1.1rem; cursor: pointer; text-decoration: none; margin: 0 0.6rem 0.6rem 0; }
+.bouton:hover { background: var(--nuit-claire); }
+.bouton[disabled] { opacity: 0.6; cursor: wait; }
+.bouton-secondaire { background: #fff; color: var(--nuit); }
+.bouton-secondaire:hover { background: var(--faisceau-pale); }
+.erreur { background: var(--rouge-pale); color: var(--rouge); border-left: 0.4rem solid var(--rouge); padding: 0.5rem 0.8rem; font-weight: 600; }
+.avertissement { background: var(--orange-pale); color: var(--orange); padding: 0.5rem 0.8rem; border-radius: 0.3rem; }
+
+/* Phases du tableau de bord */
+.phases { list-style: none; padding: 0; display: grid; gap: 0.6rem; }
+.phase { background: var(--feuille); border: 1px solid var(--filet); border-left: 0.5rem solid var(--filet); border-radius: 0.4rem; padding: 0.6rem 1rem; }
+.phase p { margin: 0; }
+.phase-nom { font-family: var(--serif); font-size: 1.15rem; font-weight: 700; }
+.phase-resume { color: var(--encre-douce); }
+.phase-statut { font-size: 0.9rem; font-weight: 600; }
+.phase-terminee { border-left-color: var(--vert); }
+.phase-terminee .phase-statut { color: var(--vert); }
+.phase-en_cours, .phase-a_ouvrir { border-left-color: var(--faisceau); box-shadow: 0 0 0 2px var(--faisceau-pale); }
+.phase-fermee { opacity: 0.85; }
+.phase-fermee .phase-statut { color: var(--encre-douce); }
+
+/* Frise du planning */
+.frise { list-style: none; padding: 0 0 0 1.2rem; border-left: 3px solid var(--nuit-claire); }
+.etape { position: relative; padding: 0.3rem 0 0.5rem 0.6rem; display: flex; flex-wrap: wrap; gap: 0 1rem; }
+.etape::before { content: ""; position: absolute; left: -1.75rem; top: 0.65rem; width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--feuille); border: 3px solid var(--nuit-claire); }
+.etape-date { font-weight: 700; min-width: 15rem; }
+.etape-echeance .etape-libelle { color: var(--rouge); font-weight: 600; }
+.etape-echeance::before { border-color: var(--rouge); }
+.etape-sortie::before { background: var(--faisceau); border-color: var(--nuit); }
+.etape-sortie .etape-libelle { font-weight: 700; }
+
+/* Événement */
+.evenement { background: var(--nuit); color: #fff; border-radius: 0.5rem; padding: 1rem 1.2rem; margin: 1.5rem 0; border-left: 0.6rem solid var(--faisceau); }
+.evenement h2 { margin-top: 0.2rem; color: var(--faisceau); }
+.evenement-surtitre { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.85rem; margin: 0; }
+
+/* Décision faite et effets */
+.choix-faits { font-weight: 600; }
+.justification { font-style: italic; color: var(--encre-douce); }
+.effet { background: var(--faisceau-pale); border-radius: 0.4rem; padding: 0.6rem 0.9rem; }
+.effet p { margin: 0 0 0.4rem; }
+.effet-titre { font-weight: 700; }
+.effet-alerte { color: var(--rouge); font-weight: 600; }
+.fin-phase { font-weight: 700; color: var(--vert); }
+.journal li, .journal-complet li { margin-bottom: 0.8rem; }
+.journal-alerte { color: var(--rouge); }
+.journal-complet p { margin: 0 0 0.25rem; }
+.effet-ligne { color: var(--encre-douce); }
+
+/* Documents */
+.document summary { font-weight: 700; cursor: pointer; font-family: var(--serif); font-size: 1.1rem; }
+.document-corps table, main table { width: 100%; border-collapse: collapse; background: var(--feuille); font-size: 0.95rem; }
+caption { text-align: left; font-weight: 700; padding: 0.4rem 0; font-family: var(--serif); }
+th, td { text-align: left; vertical-align: top; border-bottom: 1px solid var(--filet); padding: 0.4rem 0.5rem; }
+td:last-child, .nombre { white-space: nowrap; }
+.nombre { text-align: right; }
+.total th, .total td { font-weight: 700; border-top: 2px solid var(--encre); }
+.fiche dt { font-weight: 700; }
+.fiche dd { margin: 0 0 0.6rem; }
+
+/* Rapport */
+.indicateurs { list-style: none; padding: 0; }
+.indicateur { padding: 0.5rem 0.8rem; border-radius: 0.3rem; margin-bottom: 0.4rem; border-left: 0.4rem solid; }
+.indicateur-ok { background: var(--vert-pale); border-color: var(--vert); }
+.indicateur-alerte { background: var(--orange-pale); border-color: var(--orange); }
+.indicateur-ko { background: var(--rouge-pale); border-color: var(--rouge); }
+
+/* Dialogue */
+.dialogue { border: 0; border-radius: 0.5rem; padding: 1.2rem 1.4rem; max-width: 30rem; box-shadow: 0 0.5rem 2rem rgba(0,0,0,0.35); }
+.dialogue::backdrop { background: rgba(15, 36, 54, 0.6); }
+.dialogue h2 { margin-top: 0; }
+.dialogue-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem; }
+.dialogue-actions .bouton { margin: 0; }
+
+.pied { text-align: center; color: var(--encre-douce); font-size: 0.9rem; padding: 1rem; }
+
+@media print {
+  .bandeau .navigation, .evitement, .noprint, .pied, .jauge-barre { display: none !important; }
+  body { background: #fff; }
+  .bandeau { background: #fff; color: #000; border-bottom: 2px solid #000; }
+  .jauge { background: #fff; color: #000; border: 1px solid #000; }
+  .jauge-libelle { color: #000; }
+  .evenement { background: #fff; color: #000; border: 2px solid #000; }
+  .evenement h2 { color: #000; }
+  main { max-width: none; }
+  li, tr, .indicateur { break-inside: avoid; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

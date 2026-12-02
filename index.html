@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Éditions du Phare : pilotage de production</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="bandeau">
+    <div class="bandeau-ligne">
+      <p class="maison"><span class="maison-petit">Éditions du</span> Phare</p>
+      <p class="bandeau-groupe" id="bandeau-groupe" hidden></p>
+    </div>
+    <div class="jauges" id="jauges" hidden></div>
+    <nav class="navigation" id="navigation" aria-label="Navigation principale" hidden>
+      <ul>
+        <li><a href="#/tableau" data-route="tableau">Tableau de bord</a></li>
+        <li><a href="#/documents" data-route="documents">Documents</a></li>
+        <li><a href="#/rapport" data-route="rapport">Rapport</a></li>
+        <li><a href="#/regles" data-route="regles">Règles</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenu" tabindex="-1">
+    <noscript>
+      <h1>JavaScript est nécessaire</h1>
+      <p>Cette application fonctionne entièrement dans votre navigateur : activez JavaScript, puis rechargez la page.</p>
+    </noscript>
+  </main>
+
+  <footer class="pied">
+    <p>Votre progression est enregistrée sur ce poste, dans ce navigateur.</p>
+  </footer>
+
+  <div id="annonces" class="visuellement-cache" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <dialog id="dialogue" class="dialogue" aria-labelledby="dialogue-titre" aria-describedby="dialogue-corps">
+    <h2 id="dialogue-titre"></h2>
+    <div id="dialogue-corps"></div>
+    <div class="dialogue-actions">
+      <button type="button" class="bouton bouton-secondaire" id="dialogue-non">Annuler</button>
+      <button type="button" class="bouton" id="dialogue-oui">Confirmer</button>
+    </div>
+  </dialog>
+
+  <script src="data/phare.js"></script>
+  <script src="js/serrure.js"></script>
+  <script src="js/moteur.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
